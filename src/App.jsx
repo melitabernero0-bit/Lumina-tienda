@@ -307,10 +307,9 @@ export default function App() {
 
       <section className="px-4 sm:px-6 pt-6 pb-8">
         <div className="max-w-6xl mx-auto rounded-2xl overflow-hidden bg-gradient-to-br from-[#F9ECE4] via-[#F5EFEA] to-[#EFE8F3] border border-[#EDE4DC] py-14 sm:py-24 px-6 text-center">
-          <p className="text-[11px] tracking-[0.28em] uppercase text-[#8C7F78] mb-3">COLECCIÓN ESENCIAL</p>
           <h1 className="font-serif text-4xl sm:text-6xl font-normal text-[#2C2C2C] mb-4">Tus esenciales</h1>
           <p className="font-serif italic text-lg sm:text-xl text-[#6E655F] max-w-md mx-auto mb-8">
-            Productos de belleza y cuidado para todos los días.
+            Tus favoritos de maquillaje, accesorios y cuidado personal.
           </p>
           <a href="#coleccion" className="inline-block border border-[#2C2C2C] px-7 py-3 text-xs tracking-[0.2em] uppercase text-[#2C2C2C] hover:bg-[#2C2C2C] hover:text-[#FDF2F4] transition">
             VER COLECCIÓN
@@ -326,13 +325,13 @@ export default function App() {
             onClick={() => setDesplegableCatMovil(!desplegableCatMovil)}
             className="w-full flex items-center justify-between px-4 py-3 bg-[#F4EFEA] border border-[#E5DDD3] rounded-xl text-xs tracking-[0.16em] uppercase text-[#2C2C2C]"
           >
-            <span>{categoriaActiva === 'TODAS' ? 'Elegir categoría (Todas)' : categoriaActiva}</span>
+            <span>{categoriaActiva === 'TODAS' ? 'VER TODOS LOS PRODUCTOS' : categoriaActiva}</span>
             <ChevronDown className={`w-4 h-4 text-[#8C7F78] transition-transform ${desplegableCatMovil ? 'rotate-180' : ''}`} />
           </button>
           {desplegableCatMovil && (
             <div className="mt-1.5 bg-white border border-[#EDE6DD] rounded-xl shadow-md overflow-hidden text-left">
               <button onClick={() => seleccionarCategoria('TODAS')} className="w-full px-4 py-2.5 text-xs tracking-[0.15em] uppercase hover:bg-[#F4EFEA] border-b border-[#F5EFEA]">
-                VER TODO
+                VER TODOS LOS PRODUCTOS
               </button>
               {CATEGORIAS.map((cat) => (
                 <button key={cat.id} onClick={() => seleccionarCategoria(cat.id)} className="w-full px-4 py-2.5 text-xs tracking-[0.15em] uppercase hover:bg-[#F4EFEA] border-b border-[#F5EFEA]">
@@ -350,7 +349,7 @@ export default function App() {
               categoriaActiva === 'TODAS' ? 'bg-[#2C2C2C] text-white border-[#2C2C2C]' : 'bg-white text-[#6E655F] border-[#E5DDD3] hover:border-[#2C2C2C]'
             }`}
           >
-            TODAS
+            VER TODOS LOS PRODUCTOS
           </button>
           {CATEGORIAS.map((cat) => {
             const Icono = cat.icono;
