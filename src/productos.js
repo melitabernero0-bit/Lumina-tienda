@@ -24,7 +24,7 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
     id: 3,
     nombre: "Guante exfoliante",
     precio: 1500,
-    categoria: "ACCESORIOS",
+    categoria: "CUIDADO PERSONAL",
     descripcion: "Remové células muertas e impurezas, piel mas luminosa y suave",
     imagen: "/guanteexfoliante.jpeg"
   },
