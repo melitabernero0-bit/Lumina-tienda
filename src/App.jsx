@@ -12,8 +12,8 @@ const CATEGORIAS = [
   { id: 'ROSTRO', nombre: 'ROSTRO', icono: Sparkles },
   { id: 'ACCESORIOS', nombre: 'ACCESORIOS', icono: Brush },
   { id: 'CUIDADO PERSONAL', nombre: 'CUIDADO PERSONAL', icono: Heart },
+  { id: 'COMBOS', nombre: 'COMBOS', icono: ShoppingBag },
 ];
-
 
 const WHATSAPP_NUMERO = '5493515091049';
 
@@ -21,56 +21,56 @@ export default function App() {
   const [categoriaActiva, setCategoriaActiva] = useState('TODAS');
   const [menuMovilAbierto, setMenuMovilAbierto] = useState(false);
   const [desplegableCatMovil, setDesplegableCatMovil] = useState(false);
- 
-const [carrito, setCarrito] = useState(() => {
-  try {
-    if (typeof window === 'undefined') return [];
 
-    const carritoGuardado = localStorage.getItem('lumina-carrito');
-    if (!carritoGuardado) return [];
+  const [carrito, setCarrito] = useState(() => {
+    try {
+      if (typeof window === 'undefined') return [];
 
-    const datos = JSON.parse(carritoGuardado);
-    if (!Array.isArray(datos)) return [];
+      const carritoGuardado = localStorage.getItem('lumina-carrito');
+      if (!carritoGuardado) return [];
 
-    return datos.reduce((resultado, item) => {
-      const producto = PRODUCTOS_INICIALES.find(
-        (p) => p.id === item.id
-      );
+      const datos = JSON.parse(carritoGuardado);
+      if (!Array.isArray(datos)) return [];
 
-      const cantidad = Number(item.cantidad);
+      return datos.reduce((resultado, item) => {
+        const producto = PRODUCTOS_INICIALES.find(
+          (p) => p.id === item.id
+        );
 
-      if (!producto || !Number.isInteger(cantidad) || cantidad < 1) {
+        const cantidad = Number(item.cantidad);
+
+        if (!producto || !Number.isInteger(cantidad) || cantidad < 1) {
+          return resultado;
+        }
+
+        const opciones = producto.opciones || producto.tonos || producto.colores || [];
+        const sinStock = producto.opcionesSinStock || [];
+        const tono = item.opcionElegida || '';
+
+        if (
+          opciones.length > 0 &&
+          (!opciones.includes(tono) || sinStock.includes(tono))
+        ) {
+          return resultado;
+        }
+
+        const claveUnica = tono
+          ? `${producto.id}-${tono}`
+          : `${producto.id}`;
+
+        resultado.push({
+          ...producto,
+          claveUnica,
+          opcionElegida: tono,
+          cantidad,
+        });
+
         return resultado;
-      }
-
-      const opciones = producto.opciones || producto.tonos || producto.colores || [];
-      const sinStock = producto.opcionesSinStock || [];
-      const tono = item.opcionElegida || '';
-
-      if (
-        opciones.length > 0 &&
-        (!opciones.includes(tono) || sinStock.includes(tono))
-      ) {
-        return resultado;
-      }
-
-      const claveUnica = tono
-        ? `${producto.id}-${tono}`
-        : `${producto.id}`;
-
-      resultado.push({
-        ...producto,
-        claveUnica,
-        opcionElegida: tono,
-        cantidad,
-      });
-
-      return resultado;
-    }, []);
-  } catch {
-    return [];
-  }
-});
+      }, []);
+    } catch {
+      return [];
+    }
+  });
 
   const [avisoCarrito, setAvisoCarrito] = useState('');
   const [carritoAbierto, setCarritoAbierto] = useState(false);
@@ -99,7 +99,7 @@ const [carrito, setCarrito] = useState(() => {
     return () => clearTimeout(temporizador);
   }, [avisoCarrito]);
 
-   const abrirDetalleProducto = (producto) => {
+  const abrirDetalleProducto = (producto) => {
     setProductoModal(producto);
     setCantidadModal(1);
     const opcionesDisponibles = producto.opciones || producto.tonos || producto.colores || [];
@@ -128,6 +128,8 @@ const [carrito, setCarrito] = useState(() => {
 
   const productosFiltrados = categoriaActiva === 'TODAS'
     ? PRODUCTOS_INICIALES
+    : categoriaActiva === 'COMBOS'
+    ? PRODUCTOS_INICIALES.filter((p) => p.esCombo === true)
     : PRODUCTOS_INICIALES.filter((p) =>
         Array.isArray(p.categoria)
           ? p.categoria.includes(categoriaActiva)
@@ -138,6 +140,20 @@ const [carrito, setCarrito] = useState(() => {
     setCategoriaActiva(id);
     setDesplegableCatMovil(false);
     setMenuMovilAbierto(false);
+
+    requestAnimationFrame(() => {
+      const coleccion = document.getElementById('coleccion');
+
+      if (coleccion) {
+        const posicion =
+          coleccion.getBoundingClientRect().top + window.scrollY - 110;
+
+        window.scrollTo({
+          top: posicion,
+          behavior: 'smooth',
+        });
+      }
+    });
   };
 
   const agregarAlCarrito = (producto, cantidad = 1, tono = '') => {
@@ -218,7 +234,7 @@ const [carrito, setCarrito] = useState(() => {
     }
     setErrorForm('');
 
-      const lineasProductos = carrito
+    const lineasProductos = carrito
       .map((item) => {
         const detalleTono = item.opcionElegida
           ? ` (Tono/Opción: ${item.opcionElegida})`
@@ -232,15 +248,15 @@ const [carrito, setCarrito] = useState(() => {
 
     let textoEntrega = 'Entrega a coordinar por WhatsApp';
     if (metodoEntrega === 'envio') textoEntrega = `Envío a domicilio ($4.000)\nDirección: ${direccionCliente}`;
-       if (metodoEntrega === 'retiro') textoEntrega = 'Retiro por domicilio (Gratis · Felix de Zuñiga 4637)';
+    if (metodoEntrega === 'retiro') textoEntrega = 'Retiro por domicilio (Gratis · Felix de Zuñiga 4637)';
     if (metodoEntrega === 'coordinar') textoEntrega = 'Entrega a coordinar';
 
     const textoPago = metodoPago === 'transferencia' ? 'Transferencia' : 'Efectivo';
     const mensaje = `Hola LUMINA! Soy *${nombreCliente}*. Quiero hacer el siguiente pedido:\n\n*Productos:*\n${lineasProductos}\n\n*Subtotal:* ${formatearPrecio(subtotal)}\n*Entrega:* ${textoEntrega}\n*Forma de pago:* ${textoPago}\n*Total estimado:* ${formatearPrecio(totalFinal)}\n\nQuedo a la espera de la confirmación de stock. ¡Gracias!`;
 
-        window.open('https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(mensaje), '_blank', 'noopener,noreferrer');
-
+    window.open('https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(mensaje), '_blank', 'noopener,noreferrer');
   };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FDF2F4] text-[#2C2C2C] font-sans">
       <div className="bg-[#EFE8E0] text-[#5C534E] text-[11px] tracking-[0.2em] uppercase py-2 overflow-hidden border-b border-[#E5DDD3]">
@@ -353,6 +369,7 @@ const [carrito, setCarrito] = useState(() => {
           })}
         </div>
       </section>
+
       <section id="coleccion" className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-10 flex-1">
         <div className="text-center mb-8">
           <p className="text-[10px] tracking-[0.25em] uppercase text-[#8C7F78] mb-2">{categoriaActiva === 'TODAS' ? 'TODOS LOS PRODUCTOS' : categoriaActiva}</p>
@@ -381,7 +398,6 @@ const [carrito, setCarrito] = useState(() => {
                       Combo
                     </span>
                   )}
-
                 </div>
 
                 <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
@@ -393,7 +409,7 @@ const [carrito, setCarrito] = useState(() => {
                     <p className="font-medium text-sm sm:text-base text-[#2C2C2C] mb-3">{formatearPrecio(producto.precio)}</p>
                   </div>
 
-                                    <button
+                  <button
                     onClick={() =>
                       (tieneTonos || producto.consultaTonos)
                         ? abrirDetalleProducto(producto)
@@ -411,6 +427,28 @@ const [carrito, setCarrito] = useState(() => {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      <section className="px-4 sm:px-6 pb-12">
+        <div className="max-w-6xl mx-auto rounded-2xl border border-[#EDE6DD] bg-[#F4EFEA] px-6 py-9 sm:py-12 text-center">
+          <p className="text-[10px] tracking-[0.25em] uppercase text-[#8C7F78] mb-2">
+            SEGUINOS EN INSTAGRAM
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#2C2C2C] mb-3">
+            Encontrá LUMINA en redes
+          </h2>
+          <p className="text-sm text-[#6E655F] max-w-lg mx-auto mb-6">
+            Conocé las novedades, descubrí productos y enterate de todo lo que tenemos para vos.
+          </p>
+          <a
+            href="https://www.instagram.com/lumina.beautyok/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2C2C2C] px-7 py-3 text-xs tracking-[0.16em] uppercase text-white transition hover:bg-[#514844]"
+          >
+            <span>@lumina.beautyok</span>
+          </a>
         </div>
       </section>
 
@@ -465,7 +503,7 @@ const [carrito, setCarrito] = useState(() => {
                 <p className="text-xl font-semibold text-[#2C2C2C] mt-1">{formatearPrecio(productoModal.precio)}</p>
               </div>
 
-                                          {(productoModal.descripcion ||
+              {(productoModal.descripcion ||
                 productoModal.textoAhorro ||
                 productoModal.consultaTonos) && (
                 <div className="text-sm text-[#5C534E] leading-relaxed border-t border-[#E5DDD3] pt-3 space-y-2 whitespace-pre-line">
@@ -494,7 +532,7 @@ const [carrito, setCarrito] = useState(() => {
                   <p className="text-xs tracking-[0.15em] uppercase text-[#6E655F] mb-2.5">
                     Tono / Color: <strong className="text-[#2C2C2C]">{opcionElegida}</strong>
                   </p>
-                                                      <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {opcionesModal.map((opcion, idx) => {
                       const sinStock = (productoModal?.opcionesSinStock || []).includes(opcion);
                       return (
@@ -523,7 +561,6 @@ const [carrito, setCarrito] = useState(() => {
                       );
                     })}
                   </div>
-
                 </div>
               )}
 
@@ -544,7 +581,7 @@ const [carrito, setCarrito] = useState(() => {
                   </button>
                 </div>
 
-                               <button
+                <button
                   onClick={() => {
                     const agregado = agregarAlCarrito(
                       productoModal,
@@ -572,10 +609,11 @@ const [carrito, setCarrito] = useState(() => {
           </div>
         </div>
       )}
+
       {carritoAbierto && (
         <div onClick={() => setCarritoAbierto(false)} className="fixed inset-0 z-50 bg-black/50 flex justify-end">
           <div onClick={(e) => e.stopPropagation()} className="bg-[#FAF8F5] w-full max-w-md h-full flex flex-col shadow-2xl">
-                                    <div className="p-5 bg-white border-b border-[#EDE6DD] flex items-center justify-between">
+            <div className="p-5 bg-white border-b border-[#EDE6DD] flex items-center justify-between">
               <div>
                 <h3 className="font-serif text-2xl text-[#3A3532]">Tu pedido</h3>
                 <p className="text-xs text-[#6E655F]">{totalProductos} {totalProductos === 1 ? 'producto' : 'productos'}</p>
@@ -627,8 +665,7 @@ const [carrito, setCarrito] = useState(() => {
                     ))}
                   </div>
 
-                  
-                                   <div className="bg-white p-4 rounded-xl border border-[#E5DDD3] space-y-3">
+                  <div className="bg-white p-4 rounded-xl border border-[#E5DDD3] space-y-3">
                     <p className="text-[11px] tracking-[0.18em] uppercase text-[#5C534E] font-medium">1. MÉTODO DE ENTREGA</p>
                     <div className="grid grid-cols-1 gap-2">
                       <button
@@ -678,7 +715,7 @@ const [carrito, setCarrito] = useState(() => {
                     </div>
 
                     {metodoEntrega === 'envio' && (
-                                            <input
+                      <input
                         type="text"
                         placeholder="Tu dirección y barrio para el envío *"
                         value={direccionCliente}
@@ -718,7 +755,7 @@ const [carrito, setCarrito] = useState(() => {
 
                   <div className="bg-white p-4 rounded-xl border border-[#E5DDD3] space-y-3">
                     <p className="text-[11px] tracking-[0.18em] uppercase text-[#5C534E] font-medium">3. DATOS DE CONTACTO</p>
-                                       <input
+                    <input
                       type="text"
                       placeholder="Tu nombre y apellido *"
                       value={nombreCliente}
@@ -729,7 +766,6 @@ const [carrito, setCarrito] = useState(() => {
                       className="w-full px-3.5 py-2.5 text-xs text-[#3A3532] placeholder-[#7A716B] border border-[#E5DDD3] rounded-xl focus:outline-none focus:border-[#8C7F78]"
                     />
                   </div>
-
                 </>
               )}
             </div>
@@ -764,7 +800,6 @@ const [carrito, setCarrito] = useState(() => {
                 <p className="text-[11px] text-center text-[#6E655F]">Primero confirmamos disponibilidad, después podés transferir.</p>
               </div>
             )}
-
           </div>
         </div>
       )}
@@ -791,3 +826,4 @@ const [carrito, setCarrito] = useState(() => {
     </div>
   );
 }
+
