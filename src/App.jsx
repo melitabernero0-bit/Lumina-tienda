@@ -246,10 +246,19 @@ export default function App() {
       })
       .join('\n');
 
-    let textoEntrega = 'Entrega a coordinar por WhatsApp';
-    if (metodoEntrega === 'envio') textoEntrega = `Envío a domicilio ($4.000)\nDirección: ${direccionCliente}`;
-    if (metodoEntrega === 'retiro') textoEntrega = 'Retiro por domicilio (Gratis · Felix de Zuñiga 4637)';
-    if (metodoEntrega === 'coordinar') textoEntrega = 'Entrega a coordinar';
+      let textoEntrega = 'Entrega a coordinar por WhatsApp';
+
+    if (metodoEntrega === 'envio') {
+      textoEntrega = `Envío a domicilio ($4.000 - dentro del anillo de Circunvalación)\nDirección: ${direccionCliente}`;
+    }
+
+    if (metodoEntrega === 'retiro') {
+      textoEntrega = 'Retiro por domicilio (Gratis · Félix de Zúñiga 4637)';
+    }
+
+    if (metodoEntrega === 'coordinar') {
+      textoEntrega = 'Entrega fuera del anillo de Circunvalación u otra ubicación (costo a confirmar por WhatsApp)';
+    }
 
     const textoPago = metodoPago === 'transferencia' ? 'Transferencia' : 'Efectivo';
     const mensaje = `Hola LUMINA! Soy *${nombreCliente}*. Quiero hacer el siguiente pedido:\n\n*Productos:*\n${lineasProductos}\n\n*Subtotal:* ${formatearPrecio(subtotal)}\n*Entrega:* ${textoEntrega}\n*Forma de pago:* ${textoPago}\n*Total estimado:* ${formatearPrecio(totalFinal)}\n\nQuedo a la espera de la confirmación de stock. ¡Gracias!`;
@@ -667,7 +676,7 @@ export default function App() {
                   <div className="bg-white p-4 rounded-xl border border-[#E5DDD3] space-y-3">
                     <p className="text-[11px] tracking-[0.18em] uppercase text-[#5C534E] font-medium">1. MÉTODO DE ENTREGA</p>
                     <div className="grid grid-cols-1 gap-2">
-                      <button
+                                            <button
                         onClick={() => setMetodoEntrega('envio')}
                         className={`p-3 rounded-xl border text-left transition flex items-start gap-2.5 ${
                           metodoEntrega === 'envio' ? 'border-[#8C7F78] bg-[#FAF8F5]' : 'border-[#EDE6DD] hover:border-[#C8A29E]'
@@ -679,7 +688,9 @@ export default function App() {
                             <span className="text-xs font-medium text-[#3A3532]">Envío a domicilio</span>
                             <span className="text-xs font-semibold text-[#3A3532]">$4.000</span>
                           </div>
-                          <p className="text-[11px] text-[#6E655F]">Entrega en Córdoba Capital</p>
+                          <p className="text-[11px] text-[#6E655F]">
+                            Dentro del anillo de Circunvalación · Córdoba Capital
+                          </p>
                         </div>
                       </button>
 
@@ -695,13 +706,15 @@ export default function App() {
                             <span className="text-xs font-medium text-[#3A3532]">Retiro por domicilio</span>
                             <span className="text-xs font-semibold text-[#25D366]">Gratis</span>
                           </div>
-                          <p className="text-[11px] text-[#6E655F]">Felix de Zuñiga 4637 (a coordinar)</p>
+                          <p className="text-[11px] text-[#6E655F]">
+                            Félix de Zúñiga 4637 (a coordinar)
+                          </p>
                         </div>
                       </button>
 
                       <button
                         onClick={() => setMetodoEntrega('coordinar')}
-                        className={`p-3 rounded-xl border text-left transition flex items-center gap-2.5 ${
+                        className={`p-3 rounded-xl border text-left transition flex items-start gap-2.5 ${
                           metodoEntrega === 'coordinar' ? 'border-[#8C7F78] bg-[#FAF8F5]' : 'border-[#EDE6DD] hover:border-[#C8A29E]'
                         }`}
                       >
@@ -709,7 +722,14 @@ export default function App() {
                           <circle cx="12" cy="12" r="9" />
                           <polyline points="12 7 12 12 15 14" />
                         </svg>
-                        <span className="text-xs font-medium text-[#3A3532]">Entrega a coordinar</span>
+                        <div className="flex-1">
+                          <span className="text-xs font-medium text-[#3A3532]">
+                            Entrega a coordinar
+                          </span>
+                          <p className="text-[11px] text-[#6E655F] mt-1">
+                            Para zonas fuera del anillo de Circunvalación y otras ubicaciones. Consultar costo por WhatsApp.
+                          </p>
+                        </div>
                       </button>
                     </div>
 
