@@ -20,7 +20,7 @@ const WHATSAPP_NUMERO = '5493515091049';
 const crearSlugProducto = (nombre, id) => {
   const slug = nombre
     .normalize('NFD')
-    .replace(/[\\u0300-\\u036f]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
@@ -101,7 +101,7 @@ export default function App() {
 
   useEffect(() => {
     const cargarProductoDesdeLaUrl = () => {
-      const coincidencia = window.location.pathname.match(/^\\/productos\\/([^/]+)\\/?$/);
+      const coincidencia = window.location.pathname.match(/^\/productos\/([^/]+)\/?$/);
 
       if (!coincidencia) {
         setProductoModal(null);
@@ -148,7 +148,7 @@ export default function App() {
       document.title = `${productoModal.nombre} | LUMINA`;
       if (metaDescripcion) {
         const descripcionProducto = productoModal.descripcion?.trim()
-          ? productoModal.descripcion.trim().replace(/\\s+/g, ' ')
+          ? productoModal.descripcion.trim().replace(/\s+/g, ' ')
           : `${productoModal.nombre}. Encontralo en Lumina Beauty, tienda online en Córdoba Capital.`;
         metaDescripcion.setAttribute('content', descripcionProducto.slice(0, 155));
       }
@@ -944,4 +944,3 @@ export default function App() {
     </div>
   );
 }
-
