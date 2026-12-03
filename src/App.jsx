@@ -17,6 +17,20 @@ const CATEGORIAS = [
 
 const WHATSAPP_NUMERO = '5493515091049';
 
+const crearSlugProducto = (nombre, id) => {
+  const slug = nombre
+    .normalize('NFD')
+    .replace(/[\\u0300-\\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+  return `${slug}-${id}`;
+};
+
+const rutaProducto = (producto) => `/productos/${crearSlugProducto(producto.nombre, producto.id)}/`;
+
+
 export default function App() {
   const [categoriaActiva, setCategoriaActiva] = useState('TODAS');
   const [menuMovilAbierto, setMenuMovilAbierto] = useState(false);
@@ -86,6 +100,65 @@ export default function App() {
   const [fotoActivaIdx, setFotoActivaIdx] = useState(0);
 
   useEffect(() => {
+    const cargarProductoDesdeLaUrl = () => {
+      const coincidencia = window.location.pathname.match(/^\\/productos\\/([^/]+)\\/?$/);
+
+      if (!coincidencia) {
+        setProductoModal(null);
+        setOpcionElegida('');
+        return;
+      }
+
+      const producto = PRODUCTOS_INICIALES.find(
+        (item) => crearSlugProducto(item.nombre, item.id) === coincidencia[1]
+      );
+
+      if (!producto) {
+        setProductoModal(null);
+        return;
+      }
+
+      setProductoModal(producto);
+      setCantidadModal(1);
+
+      const opciones = producto.opciones || producto.tonos || producto.colores || [];
+      const sinStock = producto.opcionesSinStock || [];
+      const primeraConStock = opciones.find((opcion) => !sinStock.includes(opcion)) || '';
+      setOpcionElegida(primeraConStock);
+
+      const fotos = producto.imagenes && producto.imagenes.length > 0
+        ? producto.imagenes
+        : [producto.imagen];
+      const fotoDelTono = producto.imagenesPorOpcion?.[primeraConStock];
+      const indiceFoto = fotoDelTono ? fotos.indexOf(fotoDelTono) : 0;
+      setFotoActivaIdx(indiceFoto >= 0 ? indiceFoto : 0);
+    };
+
+    cargarProductoDesdeLaUrl();
+    window.addEventListener('popstate', cargarProductoDesdeLaUrl);
+
+    return () => window.removeEventListener('popstate', cargarProductoDesdeLaUrl);
+  }, []);
+
+  useEffect(() => {
+    const descripcionBase = 'Descubrí tus esenciales de belleza en Lumina Beauty: maquillaje, cuidado personal y accesorios. Tienda online en Córdoba Capital.';
+    const metaDescripcion = document.querySelector('meta[name="description"]');
+
+    if (productoModal) {
+      document.title = `${productoModal.nombre} | LUMINA`;
+      if (metaDescripcion) {
+        const descripcionProducto = productoModal.descripcion?.trim()
+          ? productoModal.descripcion.trim().replace(/\\s+/g, ' ')
+          : `${productoModal.nombre}. Encontralo en Lumina Beauty, tienda online en Córdoba Capital.`;
+        metaDescripcion.setAttribute('content', descripcionProducto.slice(0, 155));
+      }
+    } else {
+      document.title = 'LUMINA | Tus esenciales de belleza';
+      if (metaDescripcion) metaDescripcion.setAttribute('content', descripcionBase);
+    }
+  }, [productoModal]);
+
+  useEffect(() => {
     try {
       localStorage.setItem('lumina-carrito', JSON.stringify(carrito));
     } catch {
@@ -100,6 +173,7 @@ export default function App() {
   }, [avisoCarrito]);
 
   const abrirDetalleProducto = (producto) => {
+    window.history.pushState({}, '', rutaProducto(producto));
     setProductoModal(producto);
     setCantidadModal(1);
     const opcionesDisponibles = producto.opciones || producto.tonos || producto.colores || [];
@@ -114,6 +188,9 @@ export default function App() {
   };
 
   const cerrarDetalleProducto = () => {
+    if (window.location.pathname.startsWith('/productos/')) {
+      window.history.replaceState({}, '', '/');
+    }
     setProductoModal(null);
     setOpcionElegida('');
   };
@@ -266,6 +343,8 @@ export default function App() {
     window.open('https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(mensaje), '_blank', 'noopener,noreferrer');
   };
 
+  const esPaginaProducto = typeof window !== 'undefined' && window.location.pathname.startsWith('/productos/');
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FDF2F4] text-[#2C2C2C] font-sans">
       <div className="bg-[#EFE8E0] text-[#5C534E] text-[11px] tracking-[0.2em] uppercase py-2 overflow-hidden border-b border-[#E5DDD3]">
@@ -392,9 +471,14 @@ export default function App() {
                 key={producto.id}
                 className="bg-white rounded-2xl border border-[#EDE6DD] overflow-hidden flex flex-col shadow-sm hover:shadow-md transition"
               >
-                <div
-                  onClick={() => abrirDetalleProducto(producto)}
-                  className="cursor-pointer group relative aspect-square bg-[#F9F6F2] overflow-hidden"
+                <a
+                  href={rutaProducto(producto)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    abrirDetalleProducto(producto);
+                  }}
+                  className="cursor-pointer group relative aspect-square bg-[#F9F6F2] overflow-hidden block"
+                  aria-label={`Ver ${producto.nombre}`}
                 >
                   <img
                     src={producto.imagen}
@@ -406,14 +490,23 @@ export default function App() {
                       Combo
                     </span>
                   )}
-                </div>
+                </a>
 
                 <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
-                  <div onClick={() => abrirDetalleProducto(producto)} className="cursor-pointer">
+                  <div>
                     <p className="text-[10px] tracking-[0.15em] uppercase text-[#8C7F78] mb-1">
                       {Array.isArray(producto.categoria) ? producto.categoria.join(' · ') : producto.categoria}
                     </p>
-                    <h3 className="font-serif text-base sm:text-lg text-[#2C2C2C] leading-snug mb-1">{producto.nombre}</h3>
+                    <a
+                      href={rutaProducto(producto)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        abrirDetalleProducto(producto);
+                      }}
+                      className="cursor-pointer"
+                    >
+                      <h3 className="font-serif text-base sm:text-lg text-[#2C2C2C] leading-snug mb-1">{producto.nombre}</h3>
+                    </a>
                     <p className="font-medium text-sm sm:text-base text-[#2C2C2C] mb-3">{formatearPrecio(producto.precio)}</p>
                   </div>
 
@@ -463,11 +556,17 @@ export default function App() {
       {productoModal && (
         <div
           onClick={cerrarDetalleProducto}
-          className="fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 ${
+            esPaginaProducto ? 'bg-[#FDF2F4]' : 'bg-black/75'
+          }`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#FDF2F4] w-full sm:max-w-lg max-h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-y-auto shadow-2xl border border-[#EDE6DD] relative flex flex-col"
+            className={`bg-[#FDF2F4] w-full overflow-y-auto relative flex flex-col ${
+              esPaginaProducto
+                ? 'h-full max-h-full sm:max-w-4xl sm:max-h-[92vh] sm:rounded-3xl sm:shadow-2xl sm:border sm:border-[#EDE6DD]'
+                : 'sm:max-w-lg max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-[#EDE6DD]'
+            }`}
           >
             <button
               onClick={cerrarDetalleProducto}
