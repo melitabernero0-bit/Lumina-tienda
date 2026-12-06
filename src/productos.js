@@ -1,3 +1,4 @@
+
 export const PRODUCTOS_INICIALES = [
   {
     id: 1,
@@ -53,8 +54,7 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
     imagen: "/correctortei.jpeg",
     imagenes: ["/correctortei.jpeg", "/tonoscorrectortei.jpeg"],
     opciones: ["Tono 7", "Tono 8", "Tono 9", "Tono 10", "Tono 11", "Tono 12"],
-    opcionesSinStock: ["Tono 8"],
-    
+    opcionesSinStock: ["Tono 8", "Tono 9"]
   },
   {
     id: 7,
@@ -151,7 +151,7 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
       "Tono 6": "/lipglossllaverotono6.jpeg"
     }
   },
-{
+  {
     id: 15,
     nombre: "Mascara de pestañas 4D Pink 21",
     precio: 4500,
@@ -182,8 +182,8 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
     categoria: "ROSTRO",
     descripcion: "",
     imagen: "/ruborenbarra.jpeg",
-    opciones: ["Tono 1", "Tono 2", "Tono 3", "Tono 4", "Tono 5", "Tono 6"],
-    opcionesSinStock: ["Tono 1", "Tono 3", "Tono 4", "Tono 5", "Tono 6"],
+    sinStock: true,
+    opciones: ["Tono 1", "Tono 2", "Tono 3", "Tono 4", "Tono 5", "Tono 6"]
   },
   {
     id: 19,
@@ -192,7 +192,7 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
     categoria: "ROSTRO",
     descripcion: "Prebase de maquillaje con una fórmula ligera que alisa la piel, unifica su textura y difumina los poros. Su acabado sedoso y traslúcido actúa como un velo transparente perfeccionador, que ayuda a lograr una aplicación más uniforme de la base de maquillaje y prolongar su duración.",
     imagen: "/primer.jpeg"
-     },
+  },
   {
     id: 20,
     nombre: "Iluminador Pink 21",
@@ -219,11 +219,11 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
 • Cobertura: Media a alta (construible).
 • Acabado: Soft matte de larga duración.
 • Contenido: 29 ml.`,
-        imagen: "/baserubyrose.jpeg",
+    imagen: "/baserubyrose.jpeg",
     imagenes: ["/baserubyrose.jpeg", "/tonosbaserubyrose.png"],
     opciones: ["Beige 2", "Beige 3", "Beige 4", "Beige 5", "Beige 6", "Beige 7"],
     opcionesSinStock: ["Beige 7"]
-    },
+  },
   {
     id: 23,
     nombre: "Labial Color Top",
@@ -231,7 +231,8 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
     categoria: "LABIOS",
     consultaTonos: true,
     descripcion: "Labial en barra de Pink 21.",
-    imagen: "/labialbarrapink21.jpeg"
+    imagen: "/labialbarrapink21.jpeg",
+    sinStock: true
   },
   {
     id: 24,
@@ -336,7 +337,8 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
     consultaTonos: true,
     descripcion: "Incluye: Base Ruby Rose Soft Matte + Corrector TEI + Rubor en barra Pink 21.",
     textoAhorro: "¡Ahorrás $1.100!",
-    imagen: "/combo4.jpeg"
+    imagen: "/combo4.jpeg",
+    sinStock: true
   },
   {
     id: 36,
