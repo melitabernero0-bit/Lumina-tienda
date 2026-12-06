@@ -30,6 +30,16 @@ const crearSlugProducto = (nombre, id) => {
 
 const rutaProducto = (producto) => `/productos/${crearSlugProducto(producto.nombre, producto.id)}/`;
 
+const productoEstaAgotado = (producto) => {
+  if (!producto) return true;
+  if (producto.sinStock === true) return true;
+
+  const opciones = producto.opciones || producto.tonos || producto.colores || [];
+  const opcionesSinStock = producto.opcionesSinStock || [];
+
+  return opciones.length > 0 && opciones.every((opcion) => opcionesSinStock.includes(opcion));
+};
+
 
 export default function App() {
   const [categoriaActiva, setCategoriaActiva] = useState('TODAS');
@@ -53,7 +63,7 @@ export default function App() {
 
         const cantidad = Number(item.cantidad);
 
-        if (!producto || !Number.isInteger(cantidad) || cantidad < 1) {
+        if (!producto || productoEstaAgotado(producto) || !Number.isInteger(cantidad) || cantidad < 1) {
           return resultado;
         }
 
@@ -234,6 +244,11 @@ export default function App() {
   };
 
   const agregarAlCarrito = (producto, cantidad = 1, tono = '') => {
+    if (productoEstaAgotado(producto)) {
+      setAvisoCarrito('Este producto está agotado por el momento.');
+      return false;
+    }
+
     const opciones = producto.opciones || producto.tonos || producto.colores || [];
     const sinStock = producto.opcionesSinStock || [];
 
@@ -301,6 +316,24 @@ export default function App() {
   const enviarPedidoWhatsApp = () => {
     if (carrito.length === 0) return;
 
+    const carritoValido = carrito.filter((item) => {
+      const productoActual = PRODUCTOS_INICIALES.find((producto) => producto.id === item.id);
+      if (!productoActual || productoEstaAgotado(productoActual)) return false;
+
+      const opcionesActuales = productoActual.opciones || productoActual.tonos || productoActual.colores || [];
+      const opcionesSinStockActuales = productoActual.opcionesSinStock || [];
+      return opcionesActuales.length === 0 || (
+        opcionesActuales.includes(item.opcionElegida) &&
+        !opcionesSinStockActuales.includes(item.opcionElegida)
+      );
+    });
+
+    if (carritoValido.length !== carrito.length) {
+      setCarrito(carritoValido);
+      setErrorForm('Actualizamos tu carrito porque uno o más productos ya no están disponibles. Revisá tu pedido antes de enviarlo.');
+      return;
+    }
+
     if (!nombreCliente.trim()) {
       setErrorForm('Por favor, ingresá tu nombre y apellido.');
       return;
@@ -357,7 +390,7 @@ export default function App() {
 
       <header className="sticky top-0 z-30 bg-[#FDF2F4]/95 backdrop-blur-sm border-b border-[#EDE6DD]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <button onClick={() => setMenuMovilAbierto(!menuMovilAbierto)} className="sm:hidden p-2 text-[#2C2C2C]">
+          <button onClick={() => setMenuMovilAbierto(!menuMovilAbierto)} aria-label={menuMovilAbierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuMovilAbierto} className="sm:hidden p-2 text-[#2C2C2C]">
             {menuMovilAbierto ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
           <a href="#" onClick={() => seleccionarCategoria('TODAS')} className="font-serif text-2xl sm:text-3xl tracking-[0.22em] text-[#2C2C2C]">
@@ -382,7 +415,7 @@ export default function App() {
           <div className="sm:hidden bg-[#FDF2F4] border-b border-[#EDE6DD] px-5 py-4 space-y-2">
             <p className="text-[10px] tracking-[0.2em] uppercase text-[#8C7F78] pb-1">CATÁLOGO POR CATEGORÍA</p>
             <button onClick={() => seleccionarCategoria('TODAS')} className="block w-full text-left py-2 text-xs tracking-[0.15em] uppercase text-[#2C2C2C]">
-              Ver todo el catálogo
+              VER TODOS LOS PRODUCTOS
             </button>
             {CATEGORIAS.map((cat) => (
               <button key={cat.id} onClick={() => seleccionarCategoria(cat.id)} className="block w-full text-left py-2 text-xs tracking-[0.15em] uppercase border-t border-[#F0EAE2] text-[#2C2C2C]">
@@ -466,6 +499,7 @@ export default function App() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           {productosFiltrados.map((producto) => {
             const tieneTonos = (producto.opciones || producto.tonos || producto.colores || []).length > 0;
+            const agotado = productoEstaAgotado(producto);
             return (
               <div
                 key={producto.id}
@@ -490,6 +524,11 @@ export default function App() {
                       Combo
                     </span>
                   )}
+                  {agotado && (
+                    <span className="absolute top-3 left-3 bg-[#2C2C2C]/90 text-white text-[10px] font-semibold tracking-[0.16em] uppercase px-3 py-1.5 rounded-full shadow-sm">
+                      Agotado
+                    </span>
+                  )}
                 </a>
 
                 <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
@@ -511,14 +550,19 @@ export default function App() {
                   </div>
 
                   <button
-                    onClick={() =>
+                    onClick={() => {
+                      if (agotado) return;
                       (tieneTonos || producto.consultaTonos)
                         ? abrirDetalleProducto(producto)
-                        : agregarAlCarrito(producto, 1, '')
-                    }
-                    className="w-full py-2.5 rounded-xl bg-[#F4EFEA] hover:bg-[#2C2C2C] text-[#2C2C2C] hover:text-white text-[11px] tracking-[0.16em] uppercase transition font-medium"
+                        : agregarAlCarrito(producto, 1, '');
+                    }}
+                    disabled={agotado}
+                    aria-label={agotado ? `${producto.nombre}, agotado` : `Ver opciones de ${producto.nombre}`}
+                    className="w-full py-2.5 rounded-xl bg-[#F4EFEA] hover:bg-[#2C2C2C] text-[#2C2C2C] hover:text-white text-[11px] tracking-[0.16em] uppercase transition font-medium disabled:bg-[#E9E3DE] disabled:text-[#8C7F78] disabled:cursor-not-allowed disabled:hover:bg-[#E9E3DE] disabled:hover:text-[#8C7F78]"
                   >
-                    {tieneTonos
+                    {agotado
+                      ? 'Agotado'
+                      : tieneTonos
                       ? 'Elegir tono'
                       : producto.consultaTonos
                       ? 'Consultar tonos'
@@ -608,6 +652,11 @@ export default function App() {
                 </span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-[#2C2C2C] mt-0.5">{productoModal.nombre}</h2>
                 <p className="text-xl font-semibold text-[#2C2C2C] mt-1">{formatearPrecio(productoModal.precio)}</p>
+                {productoEstaAgotado(productoModal) && (
+                  <p className="inline-flex mt-3 rounded-full bg-[#2C2C2C] text-white px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase font-semibold">
+                    Producto agotado
+                  </p>
+                )}
               </div>
 
               {(productoModal.descripcion ||
@@ -641,7 +690,7 @@ export default function App() {
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {opcionesModal.map((opcion, idx) => {
-                      const sinStock = (productoModal?.opcionesSinStock || []).includes(opcion);
+                      const sinStock = productoEstaAgotado(productoModal) || (productoModal?.opcionesSinStock || []).includes(opcion);
                       return (
                         <button
                           key={idx}
@@ -675,14 +724,16 @@ export default function App() {
                 <div className="flex items-center border border-[#D8CFC4] bg-white rounded-xl">
                   <button
                     onClick={() => setCantidadModal((c) => Math.max(1, c - 1))}
-                    className="p-3 text-[#2C2C2C]"
+                    disabled={productoEstaAgotado(productoModal)}
+                    className="p-3 text-[#2C2C2C] disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
                   <span className="px-3 text-sm font-medium">{cantidadModal}</span>
                   <button
                     onClick={() => setCantidadModal((c) => c + 1)}
-                    className="p-3 text-[#2C2C2C]"
+                    disabled={productoEstaAgotado(productoModal)}
+                    className="p-3 text-[#2C2C2C] disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -701,15 +752,15 @@ export default function App() {
                     }
                   }}
                   disabled={
-                    opcionesModal.length > 0 &&
-                    (
+                    productoEstaAgotado(productoModal) ||
+                    (opcionesModal.length > 0 && (
                       !opcionElegida ||
                       (productoModal.opcionesSinStock || []).includes(opcionElegida)
-                    )
+                    ))
                   }
                   className="flex-1 bg-[#2C2C2C] text-white py-3.5 px-5 rounded-xl text-xs tracking-[0.18em] uppercase font-medium hover:bg-[#444] transition disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  Agregar al carrito
+                  {productoEstaAgotado(productoModal) ? 'Producto agotado' : 'Agregar al carrito'}
                 </button>
               </div>
             </div>
