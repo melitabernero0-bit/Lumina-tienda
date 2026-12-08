@@ -349,12 +349,13 @@ export const PRODUCTOS_INICIALES = [
     imagen: "/neceserhandsome.jpeg"
   },
   {
-    id: 30,
-    nombre: "Perfilador",
-    precio: 1500,
-    categoria: "ACCESORIOS",
-    imagen: "/perfiladores.jpeg"
-  },
+  id: 30,
+  nombre: "Perfilador",
+  precio: 1500,
+  categoria: "ACCESORIOS",
+  sinStock: true,
+  imagen: "/perfilador.jpeg"
+},
   {
     id: 40,
     nombre: "Brocha para corrector Ruby Rose",
@@ -448,17 +449,16 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
     imagen: "/combo2.jpeg"
   },
   {
-    id: 34,
-    nombre: "Lip combo",
-    precio: 8500,
-    categoria: "LABIOS",
-    esCombo: true,
-    consultaTonos: true,
-    descripcion: "Incluye: Delineador labial Pink 21 + Labial líquido Perfect Lips Ruby Rose + Gloss 4 Angels transparente o Gloss Silk Skin.",
-    textoAhorro: "¡Ahorrás $1.000!",
-    imagen: "/combo3.jpeg",
-    sinStock: true
-  },
+  id: 34,
+  nombre: "Lip combo",
+  precio: 8500,
+  categoria: "LABIOS",
+  esCombo: true,
+  consultaTonos: true,
+  descripcion: "Incluye: Delineador labial Pink 21 + Labial líquido Perfect Lips Ruby Rose + Gloss 4 Angels transparente o Gloss Silk Skin.",
+  textoAhorro: "¡Ahorrás $1.000!",
+  imagen: "/combo3.jpeg"
+},
   {
     id: 35,
     nombre: "Fresh face",
