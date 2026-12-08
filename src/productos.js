@@ -77,6 +77,7 @@ export const PRODUCTOS_INICIALES = [
     categoria: "ROSTRO",
     descripcion: "Bruma fijadora de doble acción que sella el maquillaje por más tiempo y aporta un acabado luminoso natural. Rociar a 25cm del rostro. 60ML.",
     imagen: "/fijadortei.jpeg"
+     sinStock: true,
   },
   {
     id: 18,
@@ -472,6 +473,7 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
     descripcion: "Incluye: Primer mate DAPOP + Primer Grip DAPOP + Fijador de maquillaje TEI.",
     textoAhorro: "¡Ahorrás $1.900!",
     imagen: "/combo6.jpeg"
+     sinStock: true,
   }
 
 ];
