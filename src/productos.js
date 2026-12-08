@@ -347,14 +347,6 @@ export const PRODUCTOS_INICIALES = [
     categoria: "ACCESORIOS",
     descripcion: "",
     imagen: "/neceserhandsome.jpeg"
-  },
-  {
-  id: 30,
-  nombre: "Perfilador",
-  precio: 1500,
-  categoria: "ACCESORIOS",
-  sinStock: true,
-  imagen: "/perfilador.jpeg"
 },
   {
     id: 40,
