@@ -54,7 +54,6 @@ export const PRODUCTOS_INICIALES = [
     imagen: "/delineadorretractil.jpeg"
   },
 
-
   // ==========================================
   // ROSTRO
   // ==========================================
@@ -76,8 +75,8 @@ export const PRODUCTOS_INICIALES = [
     precio: 6300,
     categoria: "ROSTRO",
     descripcion: "Bruma fijadora de doble acción que sella el maquillaje por más tiempo y aporta un acabado luminoso natural. Rociar a 25cm del rostro. 60ML.",
-    imagen: "/fijadortei.jpeg"
-     sinStock: true,
+    imagen: "/fijadortei.jpeg",
+    sinStock: true
   },
   {
     id: 18,
@@ -144,7 +143,8 @@ export const PRODUCTOS_INICIALES = [
     descripcion: "Corrector baking de Pink 21, cobertura media a alta, para todo tipo de piel.",
     imagen: "/correctorbaking.jpeg",
     imagenes: ["/correctorbaking.jpeg", "/correctorbakingtonos.jpeg"],
-    opciones: ["Tono 1", "Tono 2", "Tono 3", "Tono 4", "Tono 5", "Tono 6"]
+    opciones: ["Tono 1", "Tono 2", "Tono 3", "Tono 4", "Tono 5", "Tono 6"],
+    opcionesSinStock: ["Tono 2"]
   },
   {
     id: 39,
@@ -185,7 +185,6 @@ export const PRODUCTOS_INICIALES = [
     imagen: "/polvotraslucidodapop.jpeg"
   },
 
-
   // ==========================================
   // LABIOS
   // ==========================================
@@ -215,14 +214,12 @@ export const PRODUCTOS_INICIALES = [
       "/labialmaterrtono7.jpeg",
       "/labialmaterrtono8.jpeg"
     ],
-    opciones: ["Tono 1", "Tono 2", "Tono 3", "Tono 4", "Tono 5", "Tono 6", "Tono 7", "Tono 8"],
-    opcionesSinStock: ["Tono 4", "Tono 5"],
+    opciones: ["Tono 1", "Tono 2", "Tono 3", "Tono 4", "Tono 8"],
+    opcionesSinStock: [],
     imagenesPorOpcion: {
       "Tono 1": "/labialmaterrtono1.jpeg",
       "Tono 2": "/labialmaterrtono2.jpeg",
       "Tono 3": "/labialmaterrtono3.jpeg",
-      "Tono 6": "/labialmaterrtono6.jpeg",
-      "Tono 7": "/labialmaterrtono7.jpeg",
       "Tono 8": "/labialmaterrtono8.jpeg"
     }
   },
@@ -295,6 +292,7 @@ export const PRODUCTOS_INICIALES = [
       "/glossrrtono5.jpeg"
     ],
     opciones: ["Tono 1", "Tono 2", "Tono 3", "Tono 4", "Tono 5"],
+    opcionesSinStock: ["Tono 3"],
     imagenesPorOpcion: {
       "Tono 1": "/glossrrtono1.jpeg",
       "Tono 2": "/glossrrtono2.jpeg",
@@ -303,7 +301,6 @@ export const PRODUCTOS_INICIALES = [
       "Tono 5": "/glossrrtono5.jpeg"
     }
   },
-
 
   // ==========================================
   // ACCESORIOS
@@ -348,7 +345,7 @@ export const PRODUCTOS_INICIALES = [
     categoria: "ACCESORIOS",
     descripcion: "",
     imagen: "/neceserhandsome.jpeg"
-},
+  },
   {
     id: 40,
     nombre: "Brocha para corrector Ruby Rose",
@@ -373,7 +370,6 @@ export const PRODUCTOS_INICIALES = [
     descripcion: "",
     imagen: "/vinchas.jpeg"
   },
-
 
   // ==========================================
   // CUIDADO PERSONAL
@@ -416,7 +412,6 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
     imagen: "/toallitadesmaquillantetl.jpeg"
   },
 
-
   // ==========================================
   // COMBOS
   // ==========================================
@@ -442,16 +437,16 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
     imagen: "/combo2.jpeg"
   },
   {
-  id: 34,
-  nombre: "Lip combo",
-  precio: 8500,
-  categoria: "LABIOS",
-  esCombo: true,
-  consultaTonos: true,
-  descripcion: "Incluye: Delineador labial Pink 21 + Labial líquido Perfect Lips Ruby Rose + Gloss 4 Angels transparente o Gloss Silk Skin.",
-  textoAhorro: "¡Ahorrás $1.000!",
-  imagen: "/combo3.jpeg"
-},
+    id: 34,
+    nombre: "Lip combo",
+    precio: 8500,
+    categoria: "LABIOS",
+    esCombo: true,
+    consultaTonos: true,
+    descripcion: "Incluye: Delineador labial Pink 21 + Labial líquido Perfect Lips Ruby Rose + Gloss 4 Angels transparente o Gloss Silk Skin.",
+    textoAhorro: "¡Ahorrás $1.000!",
+    imagen: "/combo3.jpeg"
+  },
   {
     id: 35,
     nombre: "Fresh face",
@@ -472,8 +467,8 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
     esCombo: true,
     descripcion: "Incluye: Primer mate DAPOP + Primer Grip DAPOP + Fijador de maquillaje TEI.",
     textoAhorro: "¡Ahorrás $1.900!",
-    imagen: "/combo6.jpeg"
-     sinStock: true,
+    imagen: "/combo6.jpeg",
+    sinStock: true
   }
 
 ];
