@@ -103,6 +103,7 @@ export const PRODUCTOS_INICIALES = [
     categoria: "ROSTRO",
     descripcion: "",
     imagen: "/iluminador.jpeg"
+    sinStock: true,
   },
   {
     id: 21,
@@ -125,7 +126,7 @@ export const PRODUCTOS_INICIALES = [
     imagen: "/baserubyrose.jpeg",
     imagenes: ["/baserubyrose.jpeg", "/tonosbaserubyrose.png"],
     opciones: ["Beige 2", "Beige 3", "Beige 4", "Beige 5", "Beige 6", "Beige 7"],
-    opcionesSinStock: ["Beige 7"]
+    opcionesSinStock: ["Beige 7", "Beige 3", "Beige 5", "Beige 6"]
   },
   {
     id: 24,
