@@ -102,8 +102,8 @@ export const PRODUCTOS_INICIALES = [
     precio: 4000,
     categoria: "ROSTRO",
     descripcion: "",
-    imagen: "/iluminador.jpeg"
-    sinStock: true,
+    imagen: "/iluminador.jpeg",
+    sinStock: true
   },
   {
     id: 21,
@@ -228,7 +228,7 @@ export const PRODUCTOS_INICIALES = [
     id: 14,
     nombre: "Lipgloss Pink 21 con llavero",
     precio: 4000,
-    categoria: ["LABIOS"],
+    categoria: "LABIOS",
     descripcion: "",
     imagen: "/lipglossllavero.png",
     imagenes: [
@@ -311,7 +311,8 @@ export const PRODUCTOS_INICIALES = [
     id: 4,
     nombre: "Arqueador",
     precio: 3200,
-    categoria: ["ACCESORIOS", "OJOS"],
+    categoria: "ACCESORIOS",
+    categorias: ["ACCESORIOS", "OJOS"],
     descripcion: "Arqueador con peine desmontable. Curvatura natural, potenciá el volumen de tus pestañas.",
     imagen: "/arqueador.jpeg"
   },
