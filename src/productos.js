@@ -215,8 +215,22 @@ export const PRODUCTOS_INICIALES = [
       "/labialmaterrtono7.jpeg",
       "/labialmaterrtono8.jpeg"
     ],
-    opciones: ["Tono 1", "Tono 2", "Tono 3", "Tono 4", "Tono 8"],
-    opcionesSinStock: [],
+    opciones: [
+      "Tono 1",
+      "Tono 2",
+      "Tono 3",
+      "Tono 4",
+      "Tono 5",
+      "Tono 6",
+      "Tono 7",
+      "Tono 8"
+    ],
+    opcionesSinStock: [
+      "Tono 4",
+      "Tono 5",
+      "Tono 6",
+      "Tono 7"
+    ],
     imagenesPorOpcion: {
       "Tono 1": "/labialmaterrtono1.jpeg",
       "Tono 2": "/labialmaterrtono2.jpeg",
