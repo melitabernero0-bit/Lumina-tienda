@@ -12,7 +12,8 @@ export const PRODUCTOS_INICIALES = [
     categoria: "OJOS",
     descripcion: "Sombra de 12 colores con tonos mate y glitter de Pink 21",
     imagen: "/sombraspink21.jpeg",
-    opciones: ["Modelo 1", "Modelo 2"]
+    opciones: ["Modelo 1", "Modelo 2"],
+    opcionesSinStock: ["Modelo 1", "Modelo 2"]
   },
   {
     id: 12,
@@ -197,7 +198,8 @@ export const PRODUCTOS_INICIALES = [
     categoria: "LABIOS",
     consultaTonos: true,
     descripcion: "",
-    imagen: "/delineadorlabialpink21.jpeg"
+    imagen: "/delineadorlabialpink21.jpeg",
+    sinStock: true
   },
   {
     id: 13,
@@ -282,7 +284,8 @@ export const PRODUCTOS_INICIALES = [
     categoria: "LABIOS",
     consultaTonos: true,
     descripcion: "Delineador hude beauty",
-    imagen: "/delineadorlabialhude.jpeg"
+    imagen: "/delineadorlabialhude.jpeg",
+    sinStock: true
   },
   {
     id: 31,
