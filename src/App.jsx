@@ -40,6 +40,13 @@ const productoEstaAgotado = (producto) => {
   return opciones.length > 0 && opciones.every((opcion) => opcionesSinStock.includes(opcion));
 };
 
+const obtenerFotosProducto = (producto) => {
+  if (!producto) return [];
+
+  return [producto.imagen, ...(producto.imagenes || [])]
+    .filter((foto, indice, fotos) => foto && fotos.indexOf(foto) === indice);
+};
+
 
 export default function App() {
   const [categoriaActiva, setCategoriaActiva] = useState('TODAS');
@@ -136,9 +143,7 @@ export default function App() {
       const primeraConStock = opciones.find((opcion) => !sinStock.includes(opcion)) || '';
       setOpcionElegida(primeraConStock);
 
-      const fotos = producto.imagenes && producto.imagenes.length > 0
-        ? producto.imagenes
-        : [producto.imagen];
+      const fotos = obtenerFotosProducto(producto);
       const fotoDelTono = producto.imagenesPorOpcion?.[primeraConStock];
       const indiceFoto = fotoDelTono ? fotos.indexOf(fotoDelTono) : 0;
       setFotoActivaIdx(indiceFoto >= 0 ? indiceFoto : 0);
@@ -191,7 +196,7 @@ export default function App() {
     const primeraConStock = opcionesDisponibles.find((op) => !sinStock.includes(op)) || '';
     setOpcionElegida(primeraConStock);
 
-    const fotos = producto.imagenes && producto.imagenes.length > 0 ? producto.imagenes : [producto.imagen];
+    const fotos = obtenerFotosProducto(producto);
     const fotoDelTono = producto.imagenesPorOpcion?.[primeraConStock];
     const idxInicial = fotoDelTono ? fotos.indexOf(fotoDelTono) : 0;
     setFotoActivaIdx(idxInicial >= 0 ? idxInicial : 0);
@@ -205,9 +210,7 @@ export default function App() {
     setOpcionElegida('');
   };
 
-  const fotosModal = productoModal
-    ? (productoModal.imagenes && productoModal.imagenes.length > 0 ? productoModal.imagenes : [productoModal.imagen])
-    : [];
+  const fotosModal = obtenerFotosProducto(productoModal);
 
   const opcionesModal = productoModal
     ? (productoModal.opciones || productoModal.tonos || productoModal.colores || [])
