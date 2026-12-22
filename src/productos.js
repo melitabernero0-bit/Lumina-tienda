@@ -1,4 +1,3 @@
-
 export const PRODUCTOS_INICIALES = [
 
   // ==========================================
@@ -53,6 +52,14 @@ export const PRODUCTOS_INICIALES = [
     precio: 1500,
     categoria: "OJOS",
     imagen: "/delineadorretractil.jpeg"
+  },
+  {
+    id: 49,
+    nombre: "MASCARA DE PESTAÑAS LOVE CRAZY",
+    precio: 3500,
+    categoria: "OJOS",
+    descripcion: "Marca: Tejar.",
+    imagen: "/máscaratejar.jpeg"
   },
 
   // ==========================================
@@ -185,6 +192,51 @@ export const PRODUCTOS_INICIALES = [
     categoria: "ROSTRO",
     descripcion: "Polvo suelto ultraligero que fija el maquillaje y prolonga su duración. Textura suave y sedosa, deja un acabado luminoso e imperceptible, ayudando a difuminar el aspecto de los poros. Aplicar en zona T y en todas las áreas donde quieras reducir el brillo y suavizar la textura de la piel.",
     imagen: "/polvotraslucidodapop.jpeg"
+  },
+  {
+    id: 46,
+    nombre: "ILUMINADOR EN BARRA",
+    precio: 3500,
+    categoria: "ROSTRO",
+    descripcion: "Marca: 4 Angels.",
+    imagen: "/iluminador4angels.jpeg",
+    imagenes: ["/iluminador4angels.jpeg", "/iluminador4angels2.jpeg"]
+  },
+  {
+    id: 50,
+    nombre: "POLVO DE HADAS PINK 21",
+    precio: 5500,
+    categoria: "ROSTRO",
+    descripcion: "Destellos finos que transforman cualquier maquillaje al instante. Usalo donde quieras sumar luz y un acabado radiante. Modulable según cuanto brillo busques. Marca: Pink 21.",
+    imagen: "/polvodehadaspink21.jpeg"
+  },
+  {
+    id: 51,
+    nombre: "CONTORNO ALL DAY WEAR",
+    precio: 4500,
+    categoria: "ROSTRO",
+    descripcion: "Acabado mate, fácil de difuminar y modulable (del efecto suave al más marcado). Ideal para pómulos, nariz y mandíbula. Larga duración hasta 24 hs y waterproof.",
+    imagen: "/contotnopink21.jpeg"
+  },
+  {
+    id: 52,
+    nombre: "FIJADOR DE MAQUILLAJE GET A GRIP! DEWY FIX",
+    precio: 6000,
+    categoria: "ROSTRO",
+    descripcion: `Spray fijador de textura ligera que sella el maquillaje y prolonga su duración sin resecar la piel. Deja un acabado fresco, natural y luminoso (efecto glow), ideal para integrar productos en crema y polvo.
+
+Modo de uso: Agitar bien antes de usar y rociar a unos 20–25 cm del rostro con los ojos cerrados. Dejar secar al aire.`,
+    imagen: "/fijadormissvanesa.jpeg"
+  },
+  {
+    id: 53,
+    nombre: "BASE AMORA PINK 21",
+    precio: 4800,
+    categoria: "ROSTRO",
+    descripcion: "Lográ una piel pareja y sin brillos indeseados con la base líquida de la línea Amora. Su fórmula cremosa y liviana se adapta fácilmente al rostro para cubrir imperfecciones manteniendo un aspecto natural y aterciopelado.",
+    imagen: "/baseamora.jpeg",
+    imagenes: ["/baseamora.jpeg", "/baseamoratonos.jpeg"],
+    opciones: ["Tono 1", "Tono 2", "Tono 3", "Tono 4", "Tono 5", "Tono 6"]
   },
 
   // ==========================================
@@ -388,6 +440,37 @@ export const PRODUCTOS_INICIALES = [
     categoria: "ACCESORIOS",
     descripcion: "",
     imagen: "/vinchas.jpeg"
+  },
+  {
+    id: 47,
+    nombre: "BROCHES PARA PELO",
+    precio: 2000,
+    categoria: "ACCESORIOS",
+    descripcion: "",
+    imagen: "/broches.jpeg",
+    opciones: ["Negro", "Gris", "Bordo", "Rosa", "Beige"]
+  },
+  {
+    id: 48,
+    nombre: "SET DE BROCHAS",
+    precio: 5500,
+    categoria: "ACCESORIOS",
+    descripcion: "Set de 5 brochas, estuche con espejito.",
+    imagen: "/setbrochas5.jpeg"
+  },
+  {
+    id: 54,
+    nombre: "RODILLO MASAJEADOR DE HIELO",
+    precio: 7500,
+    categoria: "ACCESORIOS",
+    descripcion: `Herramienta práctica y reutilizable de doble cabezal para sumar terapia de frío a tu rutina diaria. Incluye tapas protectoras en ambos extremos para guardarlo de forma higiénica en el freezer o llevarlo en la cartera.
+
+• Cabezal Forma W (3 ondas): ideal para áreas más amplias como cuello, brazos, hombros y espalda.
+• Cabezal Forma V (2 ondas): diseñado para zonas pequeñas y contornos del rostro como ojos, nariz, pómulos y barbilla.
+• Beneficios: desinflama al instante, reduce bolsas y ojeras, calma la piel y aporta un efecto tensor inmediato.`,
+    imagen: "/rodillohielofacial.jpeg",
+    imagenes: ["/rodillohielofacial.jpeg", "/rodillohielofacial2.jpeg"],
+    opciones: ["Rosa", "Azul"]
   },
 
   // ==========================================
