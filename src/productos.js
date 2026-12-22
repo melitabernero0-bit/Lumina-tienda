@@ -59,7 +59,7 @@ export const PRODUCTOS_INICIALES = [
     precio: 3500,
     categoria: "OJOS",
     descripcion: "Marca: Tejar.",
-    imagen: "/máscaratejar.jpeg"
+    imagen: "/mascaratejar.jpeg"
   },
 
   // ==========================================
