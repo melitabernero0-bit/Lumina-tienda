@@ -1,8 +1,9 @@
+
 import React, { useEffect, useState } from 'react';
 import {
   ShoppingBag, Eye, Smile, Sparkles, Brush, Heart, X,
   Plus, Minus, Trash2, Check, MessageCircle, MapPin,
-  Truck, ChevronDown, ChevronLeft, ChevronRight, Menu
+  Truck, ChevronDown, ChevronLeft, ChevronRight, Menu, Gem
 } from 'lucide-react';
 import { PRODUCTOS_INICIALES } from './productos.js';
 
@@ -12,6 +13,7 @@ const CATEGORIAS = [
   { id: 'ROSTRO', nombre: 'ROSTRO', icono: Sparkles },
   { id: 'ACCESORIOS', nombre: 'ACCESORIOS', icono: Brush },
   { id: 'CUIDADO PERSONAL', nombre: 'CUIDADO PERSONAL', icono: Heart },
+  { id: 'BIJOU', nombre: 'BIJOU', icono: Gem },
   { id: 'COMBOS', nombre: 'COMBOS', icono: ShoppingBag },
 ];
 
@@ -359,7 +361,7 @@ export default function App() {
       })
       .join('\n');
 
-      let textoEntrega = 'Entrega a coordinar por WhatsApp';
+    let textoEntrega = 'Entrega a coordinar por WhatsApp';
 
     if (metodoEntrega === 'envio') {
       textoEntrega = `Envío a domicilio ($4.000 - dentro del anillo de Circunvalación)\nDirección: ${direccionCliente}`;
@@ -829,7 +831,7 @@ export default function App() {
                   <div className="bg-white p-4 rounded-xl border border-[#E5DDD3] space-y-3">
                     <p className="text-[11px] tracking-[0.18em] uppercase text-[#5C534E] font-medium">1. MÉTODO DE ENTREGA</p>
                     <div className="grid grid-cols-1 gap-2">
-                                            <button
+                      <button
                         onClick={() => setMetodoEntrega('envio')}
                         className={`p-3 rounded-xl border text-left transition flex items-start gap-2.5 ${
                           metodoEntrega === 'envio' ? 'border-[#8C7F78] bg-[#FAF8F5]' : 'border-[#EDE6DD] hover:border-[#C8A29E]'
