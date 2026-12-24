@@ -1,3 +1,4 @@
+
 export const PRODUCTOS_INICIALES = [
 
   // ==========================================
@@ -512,6 +513,78 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
     categoria: "CUIDADO PERSONAL",
     descripcion: "Toallitas desmaquillantes de bolsillo 8 piezas, para maquillaje a prueba de agua. 100% algodón. Retirá impurezas en un solo paso. Marca: Thelma y Louise.",
     imagen: "/toallitadesmaquillantetl.jpeg"
+  },
+
+  // ==========================================
+  // BIJOU
+  // ==========================================
+
+  {
+    id: 55,
+    nombre: "CORBATERO MARRÓN REGULABLE",
+    precio: 6500,
+    categoria: "BIJOU",
+    imagen: "/corbateromarron.jpeg"
+  },
+  {
+    id: 56,
+    nombre: "CORBATERO BLANCO REGULABLE",
+    precio: 6500,
+    categoria: "BIJOU",
+    imagen: "/corbateroblanco.jpeg"
+  },
+  {
+    id: 57,
+    nombre: "CHOCKER NEGRO",
+    precio: 6500,
+    categoria: "BIJOU",
+    imagen: "/chockernegro.jpeg"
+  },
+  {
+    id: 58,
+    nombre: "CHOCKER PLATEADO",
+    precio: 6500,
+    categoria: "BIJOU",
+    imagen: "/chockerplateado.jpeg"
+  },
+  {
+    id: 59,
+    nombre: "PULSERAS DORADAS",
+    precio: 2500,
+    categoria: "BIJOU",
+    descripcion: "Pulsera dorada x1, consultá modelos disponibles.",
+    imagen: "/pulseras doradas.jpeg"
+  },
+  {
+    id: 60,
+    nombre: "CHOCKER OCEAN",
+    precio: 6000,
+    categoria: "BIJOU",
+    imagen: "/chockercaracol.jpeg"
+  },
+  {
+    id: 61,
+    nombre: "PULSERAS PLATEADAS",
+    precio: 3000,
+    categoria: "BIJOU",
+    descripcion: "Pulsera plateada x1, consultá modelos disponibles.",
+    imagen: "/pulserasplateadas.jpeg"
+  },
+  {
+    id: 62,
+    nombre: "CADENAS ACERO BLANCO",
+    precio: 4500,
+    categoria: "BIJOU",
+    descripcion: "Cadena de acero blanco x1, consultá modelo disponible.",
+    imagen: "/cadenasplateadas.jpeg"
+  },
+  {
+    id: 63,
+    nombre: "AROS BAÑADOS EN PLATA Y ORO",
+    precio: 6000,
+    categoria: "BIJOU",
+    descripcion: "Aros bañados en plata y oro, consultá modelos disponibles.",
+    imagen: "/arosbañados.jpeg"
   },
 
   // ==========================================
