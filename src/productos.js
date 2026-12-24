@@ -553,7 +553,7 @@ Apto rostro y cuerpo | Todo tipo de piel | Vegano y cruelty-free.`,
     precio: 2500,
     categoria: "BIJOU",
     descripcion: "Pulsera dorada x1, consultá modelos disponibles.",
-    imagen: "/pulserasdoradas.jpeg"
+    imagen: "/pulseras doradas.jpeg"
   },
   {
     id: 60,
